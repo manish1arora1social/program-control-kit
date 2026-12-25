@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Program Control Kit | Manish Arora</title>
+<meta name="description" content="Run a multi-team launch: critical path, risk log, escalation rules, go or no-go and a steering pack. Demo with fictional data.">
+<meta property="og:title" content="Program Control Kit | Manish Arora">
+<meta property="og:description" content="Critical path, risk log, escalation rules, go or no-go and a steering pack. Demo with fictional data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M7 10h9M11 16h11M17 22h8' fill='none' stroke='%23FAF8F5' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('pck-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+/*FONTS*/
+:root{--bg:#FAF8F5;--surface:#FFF;--ink:#14120F;--muted:#625D56;--line:#E8E4DE;--line2:#D3CCC2;--accent:#2B4A7A;--soft:rgba(43,74,122,.10);
+--gt:#2C6648;--gb:#E4EFE8;--gf:#4C8A6A;--at:#7A4E00;--ab:#F6EAD0;--af:#B0761A;--rt:#A0372B;--rb:#F6E0DB;--hover:rgba(20,18,15,.035);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131211;--surface:#1B1A18;--ink:#F3F0EB;--muted:#ABA59C;--line:#2C2A27;--line2:#4A4640;--accent:#9DB9EC;--soft:rgba(157,185,236,.14);--gt:#8FD0AC;--gb:#1B2B22;--gf:#5FAE86;--at:#E8BC66;--ab:#2F2717;--af:#D6A04A;--rt:#F29E92;--rb:#3A1F1B;--hover:rgba(243,240,235,.05);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#131211;--surface:#1B1A18;--ink:#F3F0EB;--muted:#ABA59C;--line:#2C2A27;--line2:#4A4640;--accent:#9DB9EC;--soft:rgba(157,185,236,.14);--gt:#8FD0AC;--gb:#1B2B22;--gf:#5FAE86;--at:#E8BC66;--ab:#2F2717;--af:#D6A04A;--rt:#F29E92;--rb:#3A1F1B;--hover:rgba(243,240,235,.05);color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.5 'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+button,input{font:inherit;color:inherit}[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 16px;z-index:9}.skip:focus{left:16px}
+.top{border-bottom:1px solid var(--line)}
+.top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-top:24px;padding-bottom:12px}
+h1{font:400 32px/1.1 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
+.note{margin-top:8px;font-size:12px;color:var(--muted);max-width:62ch}
+.btn{min-height:36px;padding:0 12px;border:1px solid var(--line2);background:transparent;border-radius:8px;cursor:pointer;font-size:13px;white-space:nowrap}
+.btn:hover{background:var(--hover)}
+.tabs{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs a{position:relative;padding:12px 0;text-decoration:none;color:var(--muted);white-space:nowrap;font-weight:500}
+.tabs a:hover,.tabs a[aria-current]{color:var(--ink)}
+.tabs a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink)}
+main{padding-top:28px!important;padding-bottom:48px!important}
+.badge{display:inline-block;background:var(--ab);color:var(--at);font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:12px}
+h2{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+.sub{margin-top:4px;color:var(--muted);max-width:70ch}
+h3{font-size:14px;font-weight:600;line-height:24px}
+.cap{font-size:12px;color:var(--muted);margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;margin-top:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kpi{padding:16px 8px 16px 0;border-bottom:1px solid var(--line)}
+.kpi:nth-child(2n){padding-left:16px;border-left:1px solid var(--line)}.kpi:nth-last-child(-n+2){border-bottom:0}
+.kpi b{display:block;font-size:26px;line-height:34px;font-weight:500;letter-spacing:-.02em;margin-top:4px}
+.kpi span,.kpi small{font-size:12px;color:var(--muted);display:block}.kpi span{font-weight:500}
+.split,.half{display:grid;gap:36px;margin-top:32px}.split>*,.half>*{min-width:0}
+.ctrl{display:grid;gap:14px}
+.sl label{display:flex;justify-content:space-between;gap:8px;font-size:13px}.sl output{font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:0;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line2)}
+input[type=range]::-moz-range-track{height:2px;background:var(--line2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-8px;border-radius:50%;background:var(--ink);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--ink)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--ink)}
+.say{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:16px 20px;margin-top:24px;font-size:15px}
+.scroll{overflow-x:auto;position:relative}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{font-size:12px;font-weight:500;color:var(--muted);text-align:right;vertical-align:bottom}
+th,td{padding:9px 0 9px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}.l{text-align:left}
+tr.sum td{font-weight:600;border-top:1px solid var(--line2)}
+td small{color:var(--muted);font-size:12px}
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600}
+.g{background:var(--gb);color:var(--gt)}.a{background:var(--ab);color:var(--at)}.r{background:var(--rb);color:var(--rt)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}.seg button{border:1px solid var(--line2);background:transparent;border-radius:99px;min-height:34px;padding:0 13px;cursor:pointer;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:20px}
+svg{display:block;width:100%;overflow:visible}svg text{font-family:inherit;font-size:11px;fill:var(--muted)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--muted);margin-bottom:8px}.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+.page{border:1px solid var(--line2);background:var(--surface);border-radius:8px;padding:24px 20px;margin-top:40px}
+.page h3{font-size:18px}.page h4{margin:18px 0 4px;font-size:13px}.page li{padding:4px 0 4px 16px;position:relative}
+.how li::before{content:"";position:absolute;left:2px;top:13px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.page-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.real{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted)}
+mark{background:#FFE45C;color:#14120F;font-weight:600;padding:2px 6px;border-radius:4px}
+.tiers{display:grid;gap:16px;margin-top:28px}.tier{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:16px}
+.tier ul{margin-top:10px}.tier li{padding:5px 0;border-top:1px solid var(--line);font-size:13px}
+.how{display:grid;gap:28px;margin-top:28px}.how li{position:relative;padding:4px 0 4px 16px}
+footer{border-top:1px solid var(--line);padding:20px 0 36px;font-size:12px;color:var(--muted)}
+@media(min-width:720px){h1{font-size:40px}.wrap{padding-left:24px;padding-right:24px}.kpis{grid-template-columns:repeat(4,1fr)}.kpi{border-bottom:0;padding-right:16px}.kpi+.kpi{padding-left:20px;border-left:1px solid var(--line)}.kpi b{font-size:32px;line-height:42px}.plans,.tiers{grid-template-columns:repeat(3,1fr)}.how{grid-template-columns:1fr 1fr;gap:32px 48px}.page{padding:32px}}
+@media(min-width:960px){.split{grid-template-columns:320px 1fr;gap:56px}.half{grid-template-columns:1fr 1fr;gap:48px}}
+h4{margin:18px 0 6px;font-size:13px;font-weight:600}
+.pill{white-space:nowrap}.kpi b .pill.g{color:var(--gt)}.kpi b .pill.a{color:var(--at)}.kpi b .pill.r{color:var(--rt)}.kpi b .pill{display:inline-block;font-size:18px;line-height:28px;padding:2px 14px;letter-spacing:0;vertical-align:middle}
+.paths li{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.paths i{color:var(--muted);font-style:normal}.paths b{font-weight:600}
+select{width:100%;min-height:40px;border:1px solid var(--line2);border-radius:8px;background:var(--surface);padding:0 10px;font:inherit;font-size:13px;color:inherit}
+.fl{display:block;font-size:13px;margin-bottom:6px}
+.gantt{margin-top:12px}.gantt h4{margin:14px 0 2px}.gr{display:grid;gap:2px;padding:3px 0}.gl{font-size:12px;color:var(--muted)}.gl em{font-style:normal;color:var(--gt);font-weight:600}
+.gh{position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+.gx{display:grid;grid-template-columns:repeat(var(--n),1fr);font-size:11px;color:var(--muted);text-align:center}.gx .now{color:var(--ink);font-weight:600}
+.gt{position:relative;height:16px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/var(--n)))}
+.gt i,.gt u,.gt s,.gt q{position:absolute;display:block}.gt q::before,.gt q::after{content:none}
+.gt i{top:2px;bottom:2px;border-radius:4px;background:var(--line2)}.gt i.c{background:var(--accent)}.gt i.d{opacity:.55}
+.gt u{top:7px;height:2px;background:repeating-linear-gradient(90deg,var(--line2) 0 4px,transparent 4px 7px)}
+.gt s{top:0;bottom:0;width:3px;margin-left:-3px;background:var(--af)}.gt q{top:-3px;bottom:-3px;width:1px;background:var(--ink)}
+.key .ln{height:2px;vertical-align:middle}.key .vt{width:3px;height:12px;vertical-align:-2px}
+.hm{display:grid;grid-template-columns:18px repeat(5,1fr);gap:4px;max-width:560px}.ax{font-size:11px;color:var(--muted);display:grid;place-items:center}
+.hc{min-height:52px;border:1px solid transparent;border-radius:6px;padding:4px;display:flex;flex-wrap:wrap;gap:0 6px;align-content:center;justify-content:center;font-size:12px;cursor:pointer}.hc b{font-weight:600}.hc:disabled{cursor:default;opacity:.6}.hc[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.lk{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;min-height:28px}
+td.w{white-space:normal;min-width:190px}td.w b{font-weight:500}td.tt small{display:block}.late{color:var(--rt);font-weight:600;font-size:12px}
+.lvs{display:grid;gap:16px;margin-top:24px}.lv{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:16px;font-size:13px}.lv small,.lv p span{color:var(--muted)}.lv h3{font-size:16px}.lv .tm{font-weight:600;margin-top:4px}.lv li{position:relative;padding:2px 0 2px 14px}.lv li::before{content:"";position:absolute;left:1px;top:10px;width:5px;height:5px;border-radius:50%;background:var(--accent)}.lv.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.res,.verdict{border-radius:8px;padding:20px;border:1px solid var(--line);background:var(--surface)}.res span,.verdict span{font-size:12px;font-weight:500}.res b,.verdict b{display:block;font:400 34px/1.2 'Instrument Serif',Georgia,serif;margin:4px 0 6px}
+.verdict{margin-top:20px;border:0}.verdict.g{background:var(--gb)}.verdict.a{background:var(--ab)}.verdict.r{background:var(--rb)}.verdict b{font-size:44px}
+.ck{display:flex;gap:10px;align-items:center;font-size:13px;min-height:36px;cursor:pointer}.ck input{width:18px;height:18px;accent-color:var(--accent)}
+.tier li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0}.tier li b{font-weight:500;display:block}.tier li small{color:var(--muted);font-size:12px}
+.tg{border:0;border-radius:99px;min-height:32px;min-width:54px;font-size:12px;font-weight:600;cursor:pointer;flex:none}.tg:hover{box-shadow:inset 0 0 0 1px currentColor}
+.page{margin-top:20px;max-width:860px}.page small{font-size:12px;color:var(--muted)}.page h3{font:400 28px/1.2 'Instrument Serif',Georgia,serif}.page .lead{font-size:15px;margin-top:4px}
+dl{display:grid;gap:10px;margin:16px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}dt{font-size:12px;color:var(--muted)}dd{margin:0;font-size:18px;font-weight:500}
+.ts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px}.dt td{white-space:normal;vertical-align:top}.dt td:last-child{white-space:nowrap}.nx{display:grid;gap:4px;font-size:13px}.nx b{display:inline-block;width:56px;font-weight:600}
+@media(min-width:560px){dl{grid-template-columns:repeat(3,1fr)}.lvs{grid-template-columns:1fr 1fr}.nx{grid-template-columns:1fr 1fr}}
+@media(min-width:720px){.gr{grid-template-columns:210px 1fr;gap:12px;align-items:center}.tiers{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.lvs{grid-template-columns:repeat(4,1fr)}.tiers{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.cards thead{display:none}.cards tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;padding:14px 0;border-bottom:1px solid var(--line)}.cards td{border:0;padding:0;text-align:left;white-space:normal;min-width:0}.cards td:first-child{font-weight:600}.cards td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--muted)}.cards td.tt{grid-column:2/4}.cards td.w:not(.tt){grid-column:1/-1}#oT td:first-child{grid-column:1/-1}#rT td{order:2}#rT td:first-child,#rT td.tt{order:0}#rT td[data-l=Likelihood],#rT td[data-l=Impact],#rT td[data-l=Score]{order:1}#rT td[data-l=Mitigation]{order:3}#rT tr{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){th,td{padding-left:8px}.dt{font-size:12px}.page{padding:20px 14px}.page-h{flex-wrap:wrap}}
+@media print{@page{size:A4;margin:12mm}:root{--bg:#fff!important;--surface:#fff!important;--ink:#14120F!important;--muted:#55504A!important;--line:#DDD8D0!important;--line2:#C9C2B8!important;--gt:#2C6648!important;--gb:#E4EFE8!important;--at:#7A4E00!important;--ab:#F6EAD0!important;--rt:#A0372B!important;--rb:#F6E0DB!important;color-scheme:light!important}body{background:#fff;font-size:12px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.top,footer,.skip,.view,#v-pack>*{display:none!important}#v-pack,#v-pack>.page{display:block!important}.page{border:0;padding:0;margin:0;max-width:none}main{padding:0!important}.wrap{padding:0}dl{grid-template-columns:repeat(3,1fr)}.nx{grid-template-columns:1fr 1fr}th,td{padding-top:6px;padding-bottom:6px}h4{margin-top:14px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to content</a>
+<header class="top">
+ <div class="wrap top-row"><div><h1>Program Control Kit</h1>
+ <p class="note">A demo by Manish Arora, PMP. The case is an invented smart home product launching in the UK, India and Germany. Six teams have 16 weeks. All names and numbers are fictional.</p></div>
+ <button class="btn" id="theme" type="button" aria-label="Switch between light and dark">Light / dark</button></div>
+ <nav class="wrap tabs" id="tabs" aria-label="Sections"><a href="#overview">Program overview</a><a href="#log">Risk and issue log</a><a href="#rules">Escalation rules</a><a href="#gate">Go or no-go</a><a href="#pack">Steering pack</a><a href="#how">How it works</a></nav>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<section class="view" id="v-overview"><span class="badge">Demo with fictional data</span>
+ <h2>Will we launch on time?</h2><p class="sub">Status at the end of week 11 of 16.</p>
+ <div class="kpis" id="oK"></div><p class="say" id="oSay" aria-live="polite"></p>
+ <div class="half"><div><h3>Test a delay</h3><p class="cap">Pick an unfinished task and make it late. Everything on this tab updates.</p><label class="fl" for="wS">Task</label><select id="wS"></select><div class="sl" style="margin-top:14px"><label for="wR">Extra delay<output id="wO"></output></label><input type="range" id="wR" min="0" max="4" step="1" value="0"></div></div>
+ <div><h3>Critical path</h3><p class="cap">Any delay to these tasks moves the launch.</p><ul class="paths" id="oP"></ul></div></div>
+ <div style="margin-top:36px"><h3>Timeline by week</h3><div class="key"><span><i style="background:var(--accent)"></i>Critical</span><span><i style="background:var(--line2)"></i>Has spare time</span><span><i class="ln" style="background:var(--line2)"></i>Spare time</span><span><i class="vt" style="background:var(--af)"></i>Planned finish, if late</span><span><i class="vt" style="background:var(--ink);width:1px"></i>Today</span></div><div class="gantt" id="oG"></div></div>
+ <div style="margin-top:36px"><h3>Workstreams</h3><p class="cap">Red means the team is moving the launch date. Amber means a late task or a red item. Green means neither.</p><table class="cards" id="oT"></table></div>
+ <p class="real">From my career: <mark>[Real result: confirm with Manish]</mark> A result from a program with several teams goes here.</p></section>
+<section class="view" id="v-log" hidden><span class="badge">Demo with fictional data</span>
+ <h2>What could go wrong, and who owns it?</h2><p class="sub">Score is likelihood times impact, each from 1 to 5. An issue has already happened, so its likelihood is always 5.</p>
+ <div class="kpis" id="rK"></div>
+ <div class="bar"><div class="seg" id="rF" role="group" aria-label="Filter by type"></div></div>
+ <div class="half"><div><h3>Risk heatmap</h3><p class="cap">Likelihood goes up the side and impact goes along the bottom. Select a square to filter the log.</p><div class="hm" id="rH"></div>
+ <div class="key" style="margin-top:12px"><span><i style="background:var(--gf)"></i>1 to 7, green</span><span><i style="background:var(--af)"></i>8 to 14, amber</span><span><i style="background:var(--rt)"></i>15 to 25, red</span></div></div><div><h3>Load by owner</h3><p class="cap">All open items, whatever filter is on.</p><table id="rO"></table></div></div>
+ <div style="margin-top:32px"><h3>The log</h3><p class="cap" id="rN" aria-live="polite"></p><table class="cards" id="rT"></table></div>
+ <p class="real">From my career: <mark>[Real result: confirm with Manish]</mark> A result from spotting or fixing a risk early goes here.</p></section>
+<section class="view" id="v-rules" hidden><span class="badge">Demo with fictional data</span>
+ <h2>When does a problem go up a level?</h2><p class="sub">One trigger is enough. If several apply, the highest level wins.</p>
+ <div class="lvs" id="eL"></div>
+ <div class="half"><div><h3>Check an item</h3><p class="cap">Describe a problem and see who should own the decision.</p><div class="ctrl" id="eS"></div></div>
+ <div><h3>Answer</h3><p class="cap">The matching level is also outlined above.</p><div class="res" id="eR" aria-live="polite"></div></div></div></section>
+<section class="view" id="v-gate" hidden><span class="badge">Demo with fictional data</span>
+ <h2>Are we ready to launch?</h2><p class="sub">The real decision is made at the end of week 15. This view lets the group rehearse it early. Select any Pass or Fail to test a change.</p>
+ <div class="bar"><div class="seg" id="gP" role="group" aria-label="Choose a view"><button type="button" data-v="now">Today, week 11</button><button type="button" data-v="w15">Expected, week 15</button></div></div>
+ <div class="verdict" id="gV" aria-live="polite"></div>
+ <div class="tiers" id="gT"></div>
+ <div style="margin-top:32px"><h3>How the verdict works</h3><p class="cap">No-go: any must-have test fails, or more than 3 other tests fail. Go with conditions: all must-haves pass and 1 to 3 others fail. Go: every test passes.</p></div>
+ <p class="real">From my career: <mark>[Real result: confirm with Manish]</mark> A result from a launch or rollout decision goes here.</p></section>
+<section class="view" id="v-pack" hidden><span class="badge">Demo with fictional data</span>
+ <div class="page-h"><div><h2>One page for the steering group</h2><p class="sub">Built from the other tabs, using the current plan. Changes you test elsewhere are not included.</p></div></div>
+ <button class="btn" id="prt" type="button" style="margin-top:14px">Print or save as PDF</button>
+ <article class="page" id="sP"></article></section>
+<section class="view" id="v-how" hidden><span class="badge">Demo with fictional data</span>
+ <h2>How it works</h2><p class="sub">The method in plain English. The company, product, teams and numbers are all invented, and none is a real result.</p>
+ <div class="how">
+ <div><h3>1. Program overview</h3><ul><li>List every task, how long it takes and what must finish first.</li><li>Work forwards to find the earliest finish for each task.</li><li>Work backwards from launch to find the latest safe finish.</li><li>The gap between the two is spare time.</li><li>Tasks with no spare time form the critical path.</li></ul></div>
+ <div><h3>2. Risk and issue log</h3><ul><li>A risk might happen. An issue already has.</li><li>An assumption is something we treat as true. Its likelihood is the chance that it is wrong.</li><li>A dependency is something we need from someone else.</li><li>Every item has one owner, one action and one date.</li></ul></div>
+ <div><h3>3. Escalation rules</h3><ul><li>The triggers are agreed at the start, before anyone is under pressure.</li><li>They cover score, launch date, cost, late actions and breaches.</li><li>So raising a problem follows a rule, and nobody has to feel awkward about it.</li></ul></div>
+ <div><h3>4. Go or no-go</h3><ul><li>Each team agrees its tests and pass marks early.</li><li>Must-have tests protect customers, the law and the brand.</li><li>Good scores elsewhere can never cancel out a failed must-have.</li></ul></div>
+ <div><h3>5. Steering pack</h3><ul><li>Leaders see status, decisions and top risks on one page.</li><li>Each decision has a name and a date next to it.</li><li>The page uses the same data as the other tabs, so the numbers always match.</li></ul></div>
+ <div><h3>What this demo leaves out</h3><ul><li>Tasks are planned in whole weeks.</li><li>It does not check if one person is needed in two places.</li><li>The score limits and cost limits are examples. A real program would set its own.</li></ul></div></div></section>
+</main>
+<footer><div class="wrap">Demo with fictional data. A demo by Manish Arora. No real company, customer or result is shown.</div></footer>
+<script>
+/*APP*/
+</script>
+</body>
+</html>
